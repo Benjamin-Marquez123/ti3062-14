@@ -44,7 +44,8 @@ document.addEventListener("click", async e => {
   if (a === "menu") return $("#side").classList.toggle("open");
 });
 
-document.addEventListener("submit", e => { if (e.target.id === "mform") submitForm(e); });
+document.addEventListener("submit", e => { e.preventDefault(); if (e.target.matches && e.target.matches("#mform")) submitForm(e); });
+window.addEventListener("unhandledrejection", e => toast("Error: " + (e.reason && e.reason.message || e.reason), true));
 document.addEventListener("input", e => {
   const t = e.target;
   if (t.dataset && t.dataset.path) { setP(APP.data, t.dataset.path, t.value); save(); return; }

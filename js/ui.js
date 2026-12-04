@@ -1,9 +1,9 @@
 "use strict";
 /* Interfaz: secciones, tablas, formularios modales, matriz cloud, selector NIST, evidencias y documento. */
 const fieldIn = (path, f) => {
-  const v = getP(APP.data, path + "." + f.k) ?? "";
-  const id = "p-" + path.replace(/\./g, "-") + "-" + f.k;
-  const inp = f.t === "textarea" ? `<textarea id="${id}" data-path="${path}.${f.k}" rows="${f.rows || 4}">${esc(v)}</textarea>` : `<input id="${id}" data-path="${path}.${f.k}" value="${esc(v)}" placeholder="${esc(f.ph || "")}">`;
+  const full = path ? path + "." + f.k : f.k, v = getP(APP.data, full) ?? "";
+  const id = "p-" + full.replace(/\./g, "-");
+  const inp = f.t === "textarea" ? `<textarea id="${id}" data-path="${full}" rows="${f.rows || 4}">${esc(v)}</textarea>` : `<input id="${id}" data-path="${full}" value="${esc(v)}" placeholder="${esc(f.ph || "")}">`;
   return `<div class="f ${f.full ? "full" : ""}"><label for="${id}">${esc(f.l)}</label>${inp}</div>`;
 };
 const formBlock = (title, path, fields, hint) => `<section class="card"><header class="ch"><h2>${title}</h2></header>${hint ? `<p class="muted">${hint}</p>` : ""}<div class="fg">${fields.map(f => fieldIn(path, f)).join("")}</div></section>`;
@@ -129,7 +129,7 @@ const SECTIONS = [
   { id: "implementacion", t: "Implementación", h: () => tableBlock("sg", { hint: "Reglas de la pauta; el SSH y el puerto de la base de datos nunca deben abrirse a 0.0.0.0/0." }) + formBlock("Disponibilidad y respaldo", "disponibilidad", [{ k: "zona", l: "Zona de disponibilidad", t: "text" }, { k: "justificacion", l: "Justificación de la zona", t: "textarea", full: 1 }, { k: "respaldo", l: "Respaldo automatizado de la base de datos", t: "textarea", full: 1 }, { k: "restauracion", l: "Restauración probada", t: "textarea", full: 1 }, { k: "snapshots", l: "Snapshots de los volúmenes de ambas instancias", t: "textarea", full: 1 }]) + tableBlock("bitacora", { hint: "Registra cada configuración con su fecha, responsable, comando y evidencia." }) },
   { id: "evidencias", t: "Evidencias", h: galleryHTML },
   { id: "validacion", t: "Validación", h: () => tableBlock("pruebas", { title: "Pruebas de la pauta", filter: p => p.tipo === "Prueba de la pauta" }) + tableBlock("pruebas", { title: "Verificación de controles", filter: p => p.tipo === "Verificación de control", hint: "Pruebas adicionales para verificar cada control implementado." }) + tableBlock("hallazgos", { hint: "Una prueba fallida no resta si se documenta como hallazgo con su corrección o mejora." }) },
-  { id: "cierre", t: "Evaluación final", h: () => tableBlock("cia") + tableBlock("riesgos") + tableBlock("mejoras") + tableBlock("gobti") + formBlock("Conclusión", "", [{ k: "conclusion", l: "Conclusión general del proyecto", t: "textarea", full: 1, rows: 7 }]).replace(/data-path="\.conclusion"/, 'data-path="conclusion"') },
+  { id: "cierre", t: "Evaluación final", h: () => tableBlock("cia") + tableBlock("riesgos") + tableBlock("mejoras") + tableBlock("gobti") + formBlock("Conclusión", "", [{ k: "conclusion", l: "Conclusión general del proyecto", t: "textarea", full: 1, rows: 7 }]) },
   { id: "documento", t: "Documento y datos", h: documentHTML }
 ];
 
@@ -152,16 +152,16 @@ function fieldHTML(f, cur, isNew) {
   const v = cur[f.k] ?? "", req = f.req ? " *" : "", cls = "f" + (f.full ? " full" : "");
   const lbl = `<span class="fl">${esc(f.l)}${req}</span>`;
   switch (f.t) {
-    case "textarea": return `<label class="${cls}">${lbl}<textarea name="${f.k}" rows="${f.rows || 3}" class="${f.mono ? "mono" : ""}">${esc(v)}</textarea></label>`;
-    case "select": return `<label class="${cls}">${lbl}<select name="${f.k}">${optsOf(f).map(o => `<option value="${esc(o.v)}" ${String(o.v) === String(v) ? "selected" : ""}>${esc(o.l)}</option>`).join("")}</select></label>`;
-    case "multi": return `<fieldset class="${cls}"><legend>${esc(f.l)}</legend><div class="chk">${optsOf(f).map(o => `<label><input type="checkbox" name="${f.k}" value="${esc(o.v)}" ${(v || []).includes(o.v) ? "checked" : ""}> ${esc(o.l)}</label>`).join("") || '<span class="muted">No hay opciones disponibles.</span>'}</div></fieldset>`;
+    case "textarea": return `<label class="${cls}">${lbl}<textarea name="f_${f.k}" rows="${f.rows || 3}" class="${f.mono ? "mono" : ""}">${esc(v)}</textarea></label>`;
+    case "select": return `<label class="${cls}">${lbl}<select name="f_${f.k}">${optsOf(f).map(o => `<option value="${esc(o.v)}" ${String(o.v) === String(v) ? "selected" : ""}>${esc(o.l)}</option>`).join("")}</select></label>`;
+    case "multi": return `<fieldset class="${cls}"><legend>${esc(f.l)}</legend><div class="chk">${optsOf(f).map(o => `<label><input type="checkbox" name="f_${f.k}" value="${esc(o.v)}" ${(v || []).includes(o.v) ? "checked" : ""}> ${esc(o.l)}</label>`).join("") || '<span class="muted">No hay opciones disponibles.</span>'}</div></fieldset>`;
     case "ro": return `<div class="${cls}">${lbl}<div class="ro">${esc(v)}</div></div>`;
     case "items": return `<div class="${cls}">${lbl}<table class="items"><thead><tr><th>Componente</th><th>Cantidad</th><th>Precio unitario (USD)</th><th>Unidad</th><th></th></tr></thead><tbody id="items-body">${(v || []).map(itemRow).join("")}</tbody></table>
       <button type="button" class="ib" data-act="item-add">＋ Añadir componente</button><p class="muted" id="items-total"></p></div>`;
-    case "evid": return `<fieldset class="${cls}"><legend>${esc(f.l)}</legend><div class="chk">${APP.data.evidencias.map(e => `<label><input type="checkbox" name="evid" value="${esc(e.id)}" ${(v || []).includes(e.id) ? "checked" : ""}> ${esc(e.id)} · ${esc(short(e.titulo, 60))}</label>`).join("") || '<span class="muted">Aún no hay evidencias en la galería.</span>'}</div>
+    case "evid": return `<fieldset class="${cls}"><legend>${esc(f.l)}</legend><div class="chk">${APP.data.evidencias.map(e => `<label><input type="checkbox" name="f_evid" value="${esc(e.id)}" ${(v || []).includes(e.id) ? "checked" : ""}> ${esc(e.id)} · ${esc(short(e.titulo, 60))}</label>`).join("") || '<span class="muted">Aún no hay evidencias en la galería.</span>'}</div>
       <div id="ev-staged" class="stg"></div><label class="btn ghost up">＋ Subir capturas<input type="file" id="ev-file" accept="image/*" multiple hidden></label><p class="note sm">No subas llaves privadas, secretos MFA, códigos QR ni códigos de emergencia. Oculta parcialmente las IP públicas.</p></fieldset>`;
     case "file": return `<div class="${cls}">${lbl}<input type="file" id="f-file" accept="image/*">${cur.data ? `<img id="f-prev" class="prev" src="${esc(cur.data)}" alt="Vista previa">` : '<img id="f-prev" class="prev" hidden alt="Vista previa">'}</div>`;
-    default: return `<label class="${cls}">${lbl}<input type="${f.t === "number" ? "number" : f.t === "date" ? "date" : "text"}" name="${f.k}" value="${esc(v)}" ${f.min != null ? `min="${f.min}" max="${f.max}"` : ""} ${f.lockEdit && !isNew ? "readonly" : ""} class="${f.mono ? "mono" : ""}"></label>`;
+    default: return `<label class="${cls}">${lbl}<input type="${f.t === "number" ? "number" : f.t === "date" ? "date" : "text"}" name="f_${f.k}" value="${esc(v)}" ${f.min != null ? `min="${f.min}" max="${f.max}"` : ""} ${f.lockEdit && !isNew ? "readonly" : ""} class="${f.mono ? "mono" : ""}"></label>`;
   }
 }
 function itemsTotal() {
@@ -197,14 +197,17 @@ function purge(id) {
   walk(APP.data);
 }
 async function submitForm(e) {
+  try { await submitFormInner(e); } catch (x) { console.error(x); const m = $("#merr"); if (m) m.textContent = "Error inesperado: " + x.message; else toast("Error: " + x.message, true); }
+}
+async function submitFormInner(e) {
   e.preventDefault();
   const M = APP.ui.modal, c = COLS[M.key], f = e.target, idk = c.idKey || "id", err = m => { $("#merr").textContent = m; };
   const obj = Object.assign({}, M.cur);
   for (const fl of c.fields) {
     if (fl.t === "ro" || fl.t === "file") continue;
-    if (fl.t === "multi" || fl.t === "evid") { obj[fl.k] = $$(`input[name="${fl.k === "evid" ? "evid" : fl.k}"]:checked`, f).map(x => x.value); continue; }
+    if (fl.t === "multi" || fl.t === "evid") { obj[fl.k] = $$(`input[name="f_${fl.k}"]:checked`, f).map(x => x.value); continue; }
     if (fl.t === "items") { obj[fl.k] = $$("#items-body tr").map(r => { const g = k => r.querySelector(`[data-i=${k}]`).value; return { nombre: g("nombre").trim(), cantidad: +g("cantidad") || 0, precio: +g("precio") || 0, unidad: g("unidad") }; }).filter(i => i.nombre); continue; }
-    const el = f.elements[fl.k]; if (!el) continue;
+    const el = f.elements["f_" + fl.k]; if (!el) continue;
     obj[fl.k] = fl.t === "number" ? (el.value === "" ? "" : +el.value) : el.value.trim();
   }
   const miss = c.fields.filter(fl => fl.req && !["ro", "file", "multi", "evid", "items"].includes(fl.t) && (obj[fl.k] === "" || obj[fl.k] == null)).map(fl => fl.l);
