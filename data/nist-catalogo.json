@@ -1,0 +1,478 @@
+[
+ {
+  "codigo": "AC-2",
+  "nombre": "Gestión de cuentas",
+  "familia": "Control de acceso",
+  "capa": "identidad",
+  "descripcion": "Crear, activar, modificar, revisar y deshabilitar cuentas, definiendo tipos de cuenta, responsables y pertenencia a grupos."
+ },
+ {
+  "codigo": "AC-3",
+  "nombre": "Aplicación del acceso",
+  "familia": "Control de acceso",
+  "capa": "aplicación",
+  "descripcion": "Hacer cumplir las autorizaciones aprobadas para acceder a la información y a los recursos del sistema."
+ },
+ {
+  "codigo": "AC-4",
+  "nombre": "Control del flujo de información",
+  "familia": "Control de acceso",
+  "capa": "red",
+  "descripcion": "Controlar hacia dónde puede fluir la información entre componentes y redes según reglas definidas."
+ },
+ {
+  "codigo": "AC-5",
+  "nombre": "Separación de funciones",
+  "familia": "Control de acceso",
+  "capa": "identidad",
+  "descripcion": "Dividir las tareas críticas entre distintos roles o personas para reducir el abuso y el error."
+ },
+ {
+  "codigo": "AC-6",
+  "nombre": "Mínimo privilegio",
+  "familia": "Control de acceso",
+  "capa": "identidad",
+  "descripcion": "Otorgar solo los accesos y privilegios estrictamente necesarios para cada rol o tarea."
+ },
+ {
+  "codigo": "AC-6(1)",
+  "nombre": "Autorizar el acceso a funciones de seguridad",
+  "familia": "Control de acceso",
+  "capa": "identidad",
+  "descripcion": "Restringir las funciones de seguridad y su información relevante solo al personal autorizado."
+ },
+ {
+  "codigo": "AC-6(5)",
+  "nombre": "Cuentas privilegiadas",
+  "familia": "Control de acceso",
+  "capa": "identidad",
+  "descripcion": "Limitar las cuentas con privilegios elevados a un grupo reducido y justificado."
+ },
+ {
+  "codigo": "AC-6(9)",
+  "nombre": "Registro del uso de funciones privilegiadas",
+  "familia": "Control de acceso",
+  "capa": "identidad",
+  "descripcion": "Registrar la ejecución de funciones privilegiadas, por ejemplo el uso de sudo."
+ },
+ {
+  "codigo": "AC-7",
+  "nombre": "Intentos fallidos de inicio de sesión",
+  "familia": "Control de acceso",
+  "capa": "identidad",
+  "descripcion": "Limitar los intentos fallidos consecutivos y definir la respuesta (bloqueo o retardo)."
+ },
+ {
+  "codigo": "AC-12",
+  "nombre": "Terminación de sesión",
+  "familia": "Control de acceso",
+  "capa": "identidad",
+  "descripcion": "Cerrar automáticamente las sesiones por inactividad o bajo condiciones definidas."
+ },
+ {
+  "codigo": "AC-17",
+  "nombre": "Acceso remoto",
+  "familia": "Control de acceso",
+  "capa": "red",
+  "descripcion": "Establecer, autorizar y monitorear las condiciones del acceso remoto, por ejemplo SSH."
+ },
+ {
+  "codigo": "AC-17(2)",
+  "nombre": "Cifrado de la sesión de acceso remoto",
+  "familia": "Control de acceso",
+  "capa": "red",
+  "descripcion": "Proteger la confidencialidad e integridad de las sesiones remotas mediante cifrado."
+ },
+ {
+  "codigo": "AU-2",
+  "nombre": "Registro de eventos",
+  "familia": "Auditoría y rendición de cuentas",
+  "capa": "aplicación",
+  "descripcion": "Definir qué eventos deben registrarse para apoyar la detección de incidentes y la investigación."
+ },
+ {
+  "codigo": "AU-3",
+  "nombre": "Contenido de los registros de auditoría",
+  "familia": "Auditoría y rendición de cuentas",
+  "capa": "aplicación",
+  "descripcion": "Asegurar que cada registro indique qué ocurrió, cuándo, dónde, quién y con qué resultado."
+ },
+ {
+  "codigo": "AU-4",
+  "nombre": "Capacidad de almacenamiento de registros",
+  "familia": "Auditoría y rendición de cuentas",
+  "capa": "aplicación",
+  "descripcion": "Asignar espacio suficiente para conservar los registros de auditoría."
+ },
+ {
+  "codigo": "AU-6",
+  "nombre": "Revisión y análisis de registros",
+  "familia": "Auditoría y rendición de cuentas",
+  "capa": "aplicación",
+  "descripcion": "Revisar los registros para detectar actividad inusual o sospechosa y reportarla."
+ },
+ {
+  "codigo": "AU-8",
+  "nombre": "Marcas de tiempo",
+  "familia": "Auditoría y rendición de cuentas",
+  "capa": "aplicación",
+  "descripcion": "Usar fuentes de tiempo confiables y sincronizadas para fechar los registros."
+ },
+ {
+  "codigo": "AU-9",
+  "nombre": "Protección de la información de auditoría",
+  "familia": "Auditoría y rendición de cuentas",
+  "capa": "aplicación",
+  "descripcion": "Proteger los registros contra acceso, modificación y borrado no autorizados."
+ },
+ {
+  "codigo": "AU-11",
+  "nombre": "Retención de registros de auditoría",
+  "familia": "Auditoría y rendición de cuentas",
+  "capa": "aplicación",
+  "descripcion": "Conservar los registros durante el periodo definido por la organización."
+ },
+ {
+  "codigo": "AU-12",
+  "nombre": "Generación de registros de auditoría",
+  "familia": "Auditoría y rendición de cuentas",
+  "capa": "aplicación",
+  "descripcion": "Generar registros de los eventos definidos en los componentes del sistema (por ejemplo, con auditd)."
+ },
+ {
+  "codigo": "CA-2",
+  "nombre": "Evaluaciones de controles",
+  "familia": "Evaluación y autorización",
+  "capa": "aplicación",
+  "descripcion": "Evaluar periódicamente si los controles funcionan según lo previsto."
+ },
+ {
+  "codigo": "CA-7",
+  "nombre": "Monitoreo continuo",
+  "familia": "Evaluación y autorización",
+  "capa": "aplicación",
+  "descripcion": "Vigilar de forma continua la eficacia de los controles y el estado de seguridad."
+ },
+ {
+  "codigo": "CA-8",
+  "nombre": "Pruebas de penetración",
+  "familia": "Evaluación y autorización",
+  "capa": "aplicación",
+  "descripcion": "Realizar pruebas que simulan ataques para descubrir debilidades explotables."
+ },
+ {
+  "codigo": "CM-2",
+  "nombre": "Configuración base",
+  "familia": "Gestión de la configuración",
+  "capa": "aplicación",
+  "descripcion": "Documentar y mantener una configuración base de cada componente del sistema."
+ },
+ {
+  "codigo": "CM-6",
+  "nombre": "Parámetros de configuración",
+  "familia": "Gestión de la configuración",
+  "capa": "aplicación",
+  "descripcion": "Establecer, documentar y hacer cumplir configuraciones seguras de los componentes."
+ },
+ {
+  "codigo": "CM-7",
+  "nombre": "Mínima funcionalidad",
+  "familia": "Gestión de la configuración",
+  "capa": "red",
+  "descripcion": "Habilitar solo los puertos, servicios y funciones esenciales para la misión del sistema."
+ },
+ {
+  "codigo": "CM-8",
+  "nombre": "Inventario de componentes",
+  "familia": "Gestión de la configuración",
+  "capa": "aplicación",
+  "descripcion": "Mantener un inventario actualizado de los componentes del sistema."
+ },
+ {
+  "codigo": "CP-2",
+  "nombre": "Plan de contingencia",
+  "familia": "Planes de contingencia",
+  "capa": "aplicación",
+  "descripcion": "Definir cómo se mantiene o restablece el servicio ante una interrupción."
+ },
+ {
+  "codigo": "CP-4",
+  "nombre": "Pruebas del plan de contingencia",
+  "familia": "Planes de contingencia",
+  "capa": "aplicación",
+  "descripcion": "Probar el plan y los respaldos para confirmar que la recuperación funciona."
+ },
+ {
+  "codigo": "CP-6",
+  "nombre": "Sitio de almacenamiento alternativo",
+  "familia": "Planes de contingencia",
+  "capa": "proveedor",
+  "descripcion": "Mantener copias de la información en una ubicación distinta de la original."
+ },
+ {
+  "codigo": "CP-7",
+  "nombre": "Sitio de procesamiento alternativo",
+  "familia": "Planes de contingencia",
+  "capa": "proveedor",
+  "descripcion": "Disponer de un lugar alterno (por ejemplo, otra zona de disponibilidad) para operar."
+ },
+ {
+  "codigo": "CP-9",
+  "nombre": "Respaldo del sistema",
+  "familia": "Planes de contingencia",
+  "capa": "aplicación",
+  "descripcion": "Respaldar la información del sistema con la frecuencia y protección definidas."
+ },
+ {
+  "codigo": "CP-9(1)",
+  "nombre": "Pruebas de fiabilidad e integridad del respaldo",
+  "familia": "Planes de contingencia",
+  "capa": "aplicación",
+  "descripcion": "Verificar que los respaldos sean legibles y estén íntegros."
+ },
+ {
+  "codigo": "CP-9(8)",
+  "nombre": "Protección criptográfica del respaldo",
+  "familia": "Planes de contingencia",
+  "capa": "aplicación",
+  "descripcion": "Cifrar los respaldos para proteger su confidencialidad."
+ },
+ {
+  "codigo": "CP-10",
+  "nombre": "Recuperación y reconstitución del sistema",
+  "familia": "Planes de contingencia",
+  "capa": "aplicación",
+  "descripcion": "Restaurar el sistema a un estado conocido y seguro tras una falla."
+ },
+ {
+  "codigo": "IA-2",
+  "nombre": "Identificación y autenticación de usuarios",
+  "familia": "Identificación y autenticación",
+  "capa": "identidad",
+  "descripcion": "Identificar y autenticar de forma única a cada usuario antes de darle acceso."
+ },
+ {
+  "codigo": "IA-2(1)",
+  "nombre": "Autenticación multifactor en cuentas privilegiadas",
+  "familia": "Identificación y autenticación",
+  "capa": "identidad",
+  "descripcion": "Exigir más de un factor (por ejemplo, TOTP) para acceder con cuentas privilegiadas."
+ },
+ {
+  "codigo": "IA-2(2)",
+  "nombre": "Autenticación multifactor en cuentas no privilegiadas",
+  "familia": "Identificación y autenticación",
+  "capa": "identidad",
+  "descripcion": "Exigir más de un factor para las cuentas sin privilegios."
+ },
+ {
+  "codigo": "IA-4",
+  "nombre": "Gestión de identificadores",
+  "familia": "Identificación y autenticación",
+  "capa": "identidad",
+  "descripcion": "Asignar y gestionar identificadores únicos de usuario durante todo su ciclo de vida."
+ },
+ {
+  "codigo": "IA-5",
+  "nombre": "Gestión de autenticadores",
+  "familia": "Identificación y autenticación",
+  "capa": "identidad",
+  "descripcion": "Gestionar el ciclo de vida de contraseñas, llaves y otros autenticadores."
+ },
+ {
+  "codigo": "IA-5(1)",
+  "nombre": "Autenticación basada en contraseña",
+  "familia": "Identificación y autenticación",
+  "capa": "aplicación",
+  "descripcion": "Exigir longitud y complejidad mínimas y almacenar las contraseñas solo como hash."
+ },
+ {
+  "codigo": "IA-5(2)",
+  "nombre": "Autenticación basada en clave pública",
+  "familia": "Identificación y autenticación",
+  "capa": "identidad",
+  "descripcion": "Validar las llaves públicas y proteger las privadas (por ejemplo, ED25519 en SSH)."
+ },
+ {
+  "codigo": "IA-8",
+  "nombre": "Identificación y autenticación de usuarios externos",
+  "familia": "Identificación y autenticación",
+  "capa": "aplicación",
+  "descripcion": "Identificar y autenticar a quienes no pertenecen a la organización (clientes de la aplicación)."
+ },
+ {
+  "codigo": "IR-4",
+  "nombre": "Gestión de incidentes",
+  "familia": "Respuesta a incidentes",
+  "capa": "aplicación",
+  "descripcion": "Preparar la detección, el análisis, la contención y la recuperación ante incidentes."
+ },
+ {
+  "codigo": "PE-3",
+  "nombre": "Control de acceso físico",
+  "familia": "Protección física y del entorno",
+  "capa": "proveedor",
+  "descripcion": "Controlar el acceso físico a las instalaciones (control heredado del proveedor cloud)."
+ },
+ {
+  "codigo": "PE-11",
+  "nombre": "Suministro eléctrico de emergencia",
+  "familia": "Protección física y del entorno",
+  "capa": "proveedor",
+  "descripcion": "Garantizar energía de respaldo en las instalaciones (control heredado del proveedor)."
+ },
+ {
+  "codigo": "RA-3",
+  "nombre": "Evaluación de riesgos",
+  "familia": "Evaluación de riesgos",
+  "capa": "aplicación",
+  "descripcion": "Identificar y valorar amenazas, vulnerabilidades e impacto sobre el sistema."
+ },
+ {
+  "codigo": "RA-5",
+  "nombre": "Monitoreo y análisis de vulnerabilidades",
+  "familia": "Evaluación de riesgos",
+  "capa": "aplicación",
+  "descripcion": "Buscar vulnerabilidades y corregirlas según su criticidad."
+ },
+ {
+  "codigo": "SA-8",
+  "nombre": "Principios de ingeniería de seguridad",
+  "familia": "Adquisición de sistemas y servicios",
+  "capa": "aplicación",
+  "descripcion": "Aplicar principios de diseño seguro durante el desarrollo del sistema."
+ },
+ {
+  "codigo": "SA-9",
+  "nombre": "Servicios de sistemas externos",
+  "familia": "Adquisición de sistemas y servicios",
+  "capa": "proveedor",
+  "descripcion": "Definir y supervisar las responsabilidades de seguridad de servicios de terceros, como el proveedor cloud."
+ },
+ {
+  "codigo": "SA-11",
+  "nombre": "Pruebas y evaluación del desarrollador",
+  "familia": "Adquisición de sistemas y servicios",
+  "capa": "aplicación",
+  "descripcion": "Exigir pruebas de seguridad durante el desarrollo."
+ },
+ {
+  "codigo": "SC-5",
+  "nombre": "Protección contra denegación de servicio",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "red",
+  "descripcion": "Limitar el efecto de ataques de denegación de servicio."
+ },
+ {
+  "codigo": "SC-7",
+  "nombre": "Protección de límites",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "red",
+  "descripcion": "Monitorear y controlar las comunicaciones en los límites del sistema (VPC, Security Groups, firewall)."
+ },
+ {
+  "codigo": "SC-7(5)",
+  "nombre": "Denegar por defecto, permitir por excepción",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "red",
+  "descripcion": "Bloquear todo el tráfico salvo el que esté explícitamente permitido."
+ },
+ {
+  "codigo": "SC-7(21)",
+  "nombre": "Aislamiento de componentes del sistema",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "red",
+  "descripcion": "Separar componentes críticos, como la base de datos, en subredes aisladas."
+ },
+ {
+  "codigo": "SC-8",
+  "nombre": "Confidencialidad e integridad de la transmisión",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "red",
+  "descripcion": "Proteger la información mientras se transmite."
+ },
+ {
+  "codigo": "SC-8(1)",
+  "nombre": "Protección criptográfica en tránsito",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "red",
+  "descripcion": "Usar cifrado (TLS) para proteger los datos en tránsito."
+ },
+ {
+  "codigo": "SC-12",
+  "nombre": "Gestión de claves criptográficas",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "aplicación",
+  "descripcion": "Generar, distribuir, almacenar y destruir claves de forma segura."
+ },
+ {
+  "codigo": "SC-13",
+  "nombre": "Protección criptográfica",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "aplicación",
+  "descripcion": "Usar algoritmos criptográficos aprobados para proteger la información."
+ },
+ {
+  "codigo": "SC-23",
+  "nombre": "Autenticidad de sesión",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "aplicación",
+  "descripcion": "Proteger la autenticidad de las sesiones y comunicaciones (cookies seguras, protección CSRF)."
+ },
+ {
+  "codigo": "SC-28",
+  "nombre": "Protección de la información en reposo",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "aplicación",
+  "descripcion": "Proteger la confidencialidad e integridad de los datos almacenados."
+ },
+ {
+  "codigo": "SC-28(1)",
+  "nombre": "Protección criptográfica en reposo",
+  "familia": "Protección de sistemas y comunicaciones",
+  "capa": "aplicación",
+  "descripcion": "Cifrar los datos almacenados (por ejemplo, con LUKS)."
+ },
+ {
+  "codigo": "SI-2",
+  "nombre": "Corrección de fallas",
+  "familia": "Integridad de sistemas e información",
+  "capa": "aplicación",
+  "descripcion": "Identificar, informar y corregir fallas del sistema mediante parches y actualizaciones."
+ },
+ {
+  "codigo": "SI-3",
+  "nombre": "Protección contra código malicioso",
+  "familia": "Integridad de sistemas e información",
+  "capa": "aplicación",
+  "descripcion": "Detectar y erradicar código malicioso."
+ },
+ {
+  "codigo": "SI-4",
+  "nombre": "Monitoreo del sistema",
+  "familia": "Integridad de sistemas e información",
+  "capa": "aplicación",
+  "descripcion": "Monitorear el sistema para detectar ataques y actividad no autorizada."
+ },
+ {
+  "codigo": "SI-7",
+  "nombre": "Integridad de software e información",
+  "familia": "Integridad de sistemas e información",
+  "capa": "aplicación",
+  "descripcion": "Detectar cambios no autorizados en software e información."
+ },
+ {
+  "codigo": "SI-10",
+  "nombre": "Validación de entradas",
+  "familia": "Integridad de sistemas e información",
+  "capa": "aplicación",
+  "descripcion": "Validar los datos ingresados antes de procesarlos."
+ },
+ {
+  "codigo": "SI-11",
+  "nombre": "Manejo de errores",
+  "familia": "Integridad de sistemas e información",
+  "capa": "aplicación",
+  "descripcion": "Generar mensajes de error útiles sin revelar información sensible."
+ }
+]

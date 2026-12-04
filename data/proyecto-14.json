@@ -1,0 +1,1830 @@
+{
+ "schema": 1,
+ "meta": {
+  "titulo": "Proyecto Integrador: Seguridad en Infraestructura Cloud y Redes (VHS Market 14)",
+  "nombre": "Benjamin Alejandro Márquez Duque",
+  "nn": "14",
+  "institucion": "INACAP",
+  "sede": "La Serena",
+  "carrera": "",
+  "asignatura": "TI3062",
+  "docente": "Daniel Ruz Moreno",
+  "urlSistema": "https://ti3062-14.pages.dev",
+  "urlRepo": "https://github.com/Benjamin-Marquez123/ti3062-14",
+  "urlApp": ""
+ },
+ "infra": {
+  "vpcNombre": "VPC-14",
+  "vpcCidr": "10.14.0.0/16",
+  "subredPublica": "10.14.1.0/24",
+  "subredPrivada": "10.14.2.0/24",
+  "igw": "IGW-14",
+  "hostWeb": "web-14",
+  "hostBd": "bd-14",
+  "ipWeb": "10.14.1.189",
+  "ipBd": "10.14.2.19",
+  "region": "us-east-1",
+  "az": ""
+ },
+ "contexto": {
+  "contexto": "Las personas interesadas en comprar o vender cintas VHS encuentran pocas tiendas especializadas y una oferta dispersa entre distintos vendedores y espacios de venta. Esto dificulta buscar, comparar y publicar productos. VHS Market 14 es una plataforma web que centraliza la compra y venta de cintas VHS, con cuentas de usuario, publicaciones con imagen, categorías, carrito y compras simuladas (sin pagos reales). La plataforma se despliega en AWS con un servidor web público y una base de datos PostgreSQL aislada en una subred privada.",
+  "impacto": "Si la plataforma o su base de datos se vieran comprometidas, se expondrían credenciales y datos de usuarios, se podría alterar el historial de compras y ventas, y se perdería la confianza en el servicio. Una caída o pérdida de datos interrumpiría la publicación y compra de cintas y haría perder el historial."
+ },
+ "hitos": [
+  {
+   "id": "H-01",
+   "titulo": "Planificación y diseño",
+   "descripcion": "Definición del caso, requerimientos, modelo de datos y arquitectura.",
+   "fecha": "2026-11-23"
+  },
+  {
+   "id": "H-02",
+   "titulo": "Desarrollo de VHS Market",
+   "descripcion": "Aplicación Django con catálogo, carrito, compras, historiales y administración.",
+   "fecha": "2026-11-30"
+  },
+  {
+   "id": "H-03",
+   "titulo": "Infraestructura AWS y red",
+   "descripcion": "VPC, subredes, Internet Gateway, Security Groups e instancias.",
+   "fecha": "2026-11-30"
+  },
+  {
+   "id": "H-04",
+   "titulo": "Endurecimiento de sistemas operativos",
+   "descripcion": "Usuarios, grupos, sudoers, SSH, MFA, LUKS y auditd en ambas instancias.",
+   "fecha": "2026-12-06"
+  },
+  {
+   "id": "H-05",
+   "titulo": "Despliegue de la aplicación y base de datos",
+   "descripcion": "PostgreSQL privado, Nginx, Gunicorn, HTTPS, respaldos y snapshots.",
+   "fecha": "2026-12-09"
+  },
+  {
+   "id": "H-06",
+   "titulo": "Sistema de gestión y documento",
+   "descripcion": "Aplicación de gestión en Cloudflare Pages y generación del PDF.",
+   "fecha": "2026-12-14"
+  },
+  {
+   "id": "H-07",
+   "titulo": "Validación y cierre",
+   "descripcion": "Pruebas, hallazgos, análisis CIA, riesgos residuales y mejoras.",
+   "fecha": "2026-12-18"
+  }
+ ],
+ "tareas": [
+  {
+   "id": "T-01",
+   "titulo": "Definir problemática, alcance y actores",
+   "hito": "H-01",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-11-16",
+   "termino": "2026-11-18",
+   "dependencia": "",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-02",
+   "titulo": "Definir requerimientos funcionales y no funcionales",
+   "hito": "H-01",
+   "rol": "desarrollo",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-11-18",
+   "termino": "2026-11-20",
+   "dependencia": "T-01",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-03",
+   "titulo": "Diseñar modelo de datos (10 tablas) y arquitectura técnica",
+   "hito": "H-01",
+   "rol": "desarrollo",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-11-20",
+   "termino": "2026-11-23",
+   "dependencia": "T-02",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-04",
+   "titulo": "Desarrollar VHS Market (Django, PostgreSQL, Bootstrap)",
+   "hito": "H-02",
+   "rol": "desarrollo",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-11-23",
+   "termino": "2026-11-30",
+   "dependencia": "T-03",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-05",
+   "titulo": "Crear VPC-14, subredes, Internet Gateway y tablas de rutas",
+   "hito": "H-03",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-11-27",
+   "termino": "2026-11-28",
+   "dependencia": "T-03",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-06",
+   "titulo": "Crear Security Groups sg-web-14 y sg-bd-14",
+   "hito": "H-03",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-11-28",
+   "termino": "2026-11-29",
+   "dependencia": "T-05",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-07",
+   "titulo": "Lanzar instancias web-14 y bd-14",
+   "hito": "H-03",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-11-29",
+   "termino": "2026-11-30",
+   "dependencia": "T-06",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-08",
+   "titulo": "Crear grupos, usuarios, directorios por área y reglas sudoers.d",
+   "hito": "H-04",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-11-30",
+   "termino": "2026-12-01",
+   "dependencia": "T-07",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-09",
+   "titulo": "Endurecer SSH (llaves ED25519, AllowGroups, límites de sesión)",
+   "hito": "H-04",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-01",
+   "termino": "2026-12-02",
+   "dependencia": "T-08",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-10",
+   "titulo": "Configurar MFA TOTP para el grupo administración",
+   "hito": "H-04",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-02",
+   "termino": "2026-12-04",
+   "dependencia": "T-09",
+   "estado": "Pendiente",
+   "notas": ""
+  },
+  {
+   "id": "T-11",
+   "titulo": "Configurar volumen LUKS en /respaldos (bd-14)",
+   "hito": "H-04",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-02",
+   "termino": "2026-12-03",
+   "dependencia": "T-07",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-12",
+   "titulo": "Configurar auditd (sudo, passwd, sudoers, sshd_config, SSH)",
+   "hito": "H-04",
+   "rol": "auditoría",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-03",
+   "termino": "2026-12-05",
+   "dependencia": "T-09",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-13",
+   "titulo": "Configurar firewall de host UFW en web-14 y bd-14",
+   "hito": "H-04",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-03",
+   "termino": "2026-12-06",
+   "dependencia": "T-07",
+   "estado": "En curso",
+   "notas": ""
+  },
+  {
+   "id": "T-14",
+   "titulo": "Instalar y configurar PostgreSQL 16 en bd-14",
+   "hito": "H-05",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-02",
+   "termino": "2026-12-03",
+   "dependencia": "T-07",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-15",
+   "titulo": "Desplegar VHS Market en web-14 (Nginx y Gunicorn)",
+   "hito": "H-05",
+   "rol": "desarrollo",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-03",
+   "termino": "2026-12-04",
+   "dependencia": "T-14",
+   "estado": "Completada",
+   "notas": ""
+  },
+  {
+   "id": "T-16",
+   "titulo": "Configurar respaldo diario (cron) y probar la restauración",
+   "hito": "H-05",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-03",
+   "termino": "2026-12-07",
+   "dependencia": "T-11",
+   "estado": "En curso",
+   "notas": ""
+  },
+  {
+   "id": "T-17",
+   "titulo": "Crear snapshots de los volúmenes de ambas instancias",
+   "hito": "H-05",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-07",
+   "termino": "2026-12-08",
+   "dependencia": "T-15",
+   "estado": "Pendiente",
+   "notas": ""
+  },
+  {
+   "id": "T-18",
+   "titulo": "Configurar HTTPS en Nginx",
+   "hito": "H-05",
+   "rol": "desarrollo",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-06",
+   "termino": "2026-12-09",
+   "dependencia": "T-15",
+   "estado": "Pendiente",
+   "notas": ""
+  },
+  {
+   "id": "T-19",
+   "titulo": "Desarrollar el sistema de gestión (Cloudflare Pages)",
+   "hito": "H-06",
+   "rol": "desarrollo",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-04",
+   "termino": "2026-12-12",
+   "dependencia": "T-03",
+   "estado": "En curso",
+   "notas": ""
+  },
+  {
+   "id": "T-20",
+   "titulo": "Publicar el sistema en Cloudflare Pages y el repositorio en GitHub",
+   "hito": "H-06",
+   "rol": "desarrollo",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-12",
+   "termino": "2026-12-14",
+   "dependencia": "T-19",
+   "estado": "Pendiente",
+   "notas": ""
+  },
+  {
+   "id": "T-21",
+   "titulo": "Ejecutar pruebas P1 a P8 y verificaciones de controles",
+   "hito": "H-07",
+   "rol": "auditoría",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-09",
+   "termino": "2026-12-15",
+   "dependencia": "T-15",
+   "estado": "Pendiente",
+   "notas": ""
+  },
+  {
+   "id": "T-22",
+   "titulo": "Documentar hallazgos, análisis CIA, riesgos residuales y mejoras",
+   "hito": "H-07",
+   "rol": "auditoría",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-15",
+   "termino": "2026-12-17",
+   "dependencia": "T-21",
+   "estado": "Pendiente",
+   "notas": ""
+  },
+  {
+   "id": "T-23",
+   "titulo": "Generar el documento técnico PDF y revisión final",
+   "hito": "H-07",
+   "rol": "administración",
+   "responsable": "Benjamin Alejandro Márquez Duque",
+   "inicio": "2026-12-17",
+   "termino": "2026-12-18",
+   "dependencia": "T-22",
+   "estado": "Pendiente",
+   "notas": ""
+  }
+ ],
+ "actores": [
+  {
+   "id": "A-01",
+   "nombre": "Comprador / vendedor (usuario registrado)",
+   "rol": "Usuario final",
+   "necesidad": "Comprar y vender cintas VHS con una sola cuenta, con sus datos y su historial protegidos.",
+   "impacto": "Pérdida de credenciales o de historial de compras y ventas."
+  },
+  {
+   "id": "A-02",
+   "nombre": "Visitante",
+   "rol": "Usuario no registrado",
+   "necesidad": "Explorar el catálogo sin crear una cuenta.",
+   "impacto": "Catálogo no disponible si cae el servicio web."
+  },
+  {
+   "id": "A-03",
+   "nombre": "Administrador de la plataforma",
+   "rol": "Moderación",
+   "necesidad": "Retirar publicaciones indebidas con registro de motivo y administrar categorías.",
+   "impacto": "Moderación indebida o acceso no autorizado a funciones administrativas."
+  },
+  {
+   "id": "A-04",
+   "nombre": "Equipo de administración de sistemas",
+   "rol": "Operación de la infraestructura",
+   "necesidad": "Administrar web-14 y bd-14 con acceso restringido, auditado y con mínimo privilegio.",
+   "impacto": "Una cuenta privilegiada comprometida expone toda la infraestructura."
+  }
+ ],
+ "procesos": [
+  {
+   "id": "PR-01",
+   "nombre": "Registro e inicio de sesión",
+   "descripcion": "Creación de cuentas y autenticación de usuarios.",
+   "impacto": "Robo de credenciales, suplantación."
+  },
+  {
+   "id": "PR-02",
+   "nombre": "Publicación y moderación de cintas",
+   "descripcion": "Carga de imágenes y datos de cada cinta; retiro por administración.",
+   "impacto": "Publicaciones alteradas, archivos maliciosos."
+  },
+  {
+   "id": "PR-03",
+   "nombre": "Compra simulada",
+   "descripcion": "Carrito persistente y confirmación atómica de la compra.",
+   "impacto": "Doble venta o compras incompletas."
+  },
+  {
+   "id": "PR-04",
+   "nombre": "Almacenamiento y respaldo de datos",
+   "descripcion": "Persistencia en PostgreSQL y respaldos diarios.",
+   "impacto": "Pérdida o exposición de la base de datos."
+  },
+  {
+   "id": "PR-05",
+   "nombre": "Administración remota de servidores",
+   "descripcion": "Acceso SSH a web-14 y bd-14.",
+   "impacto": "Acceso no autorizado a los servidores."
+  }
+ ],
+ "necesidades": [
+  {
+   "id": "N-01",
+   "titulo": "Proteger credenciales y datos personales",
+   "descripcion": "Contraseñas con hash, sesiones seguras y validación de datos.",
+   "prioridad": "Crítica"
+  },
+  {
+   "id": "N-02",
+   "titulo": "Aislar la base de datos de Internet",
+   "descripcion": "La base de datos solo debe ser accesible desde web-14 por la red privada.",
+   "prioridad": "Crítica"
+  },
+  {
+   "id": "N-03",
+   "titulo": "Evitar ventas duplicadas y pérdida de historial",
+   "descripcion": "Compras atómicas y respaldos recuperables.",
+   "prioridad": "Crítica"
+  },
+  {
+   "id": "N-04",
+   "titulo": "Controlar y auditar el acceso administrativo",
+   "descripcion": "Mínimo privilegio, MFA, llaves SSH y registros de auditoría.",
+   "prioridad": "Alta"
+  }
+ ],
+ "caracteristicas": [
+  {
+   "id": "CK-01",
+   "titulo": "Arquitectura de tres capas",
+   "descripcion": "Navegador, servidor web (Nginx, Gunicorn, Django) y base de datos PostgreSQL separados.",
+   "vinculoDiseno": "Permite aislar la base de datos en una subred privada y aplicar controles por capa."
+  },
+  {
+   "id": "CK-02",
+   "titulo": "Base de datos privada",
+   "descripcion": "PostgreSQL en una instancia sin IP pública ni salida a Internet en el estado final.",
+   "vinculoDiseno": "Define las reglas de red: solo sg-web-14 puede acceder al puerto 5432."
+  },
+  {
+   "id": "CK-03",
+   "titulo": "Compra transaccional sin doble venta",
+   "descripcion": "La compra bloquea las filas y usa una restricción única en la base de datos.",
+   "vinculoDiseno": "Garantiza la integridad de los datos de compras y ventas."
+  },
+  {
+   "id": "CK-04",
+   "titulo": "Control de acceso por rol y propiedad",
+   "descripcion": "Roles usuario y administrador; cada usuario solo modifica sus recursos.",
+   "vinculoDiseno": "Condiciona el diseño de las vistas y los decoradores de permisos."
+  },
+  {
+   "id": "CK-05",
+   "titulo": "Respaldo cifrado de la base de datos",
+   "descripcion": "Respaldo diario a un volumen LUKS independiente.",
+   "vinculoDiseno": "Añade un volumen EBS adicional y la rutina de respaldo en bd-14."
+  }
+ ],
+ "requerimientos": [
+  {
+   "id": "RF-01",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Registro de usuarios con nombre, apellido, correo único y contraseña de al menos 8 caracteres con mayúscula y símbolo."
+  },
+  {
+   "id": "RF-02",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Inicio y cierre de sesión; una misma cuenta puede comprar y vender."
+  },
+  {
+   "id": "RF-03",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "El catálogo es público; al añadir una cinta al carrito un visitante es dirigido al inicio de sesión."
+  },
+  {
+   "id": "RF-04",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "El usuario puede consultar y editar su perfil."
+  },
+  {
+   "id": "RF-05",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Recuperación de contraseña mediante un enlace enviado al correo, con vencimiento y de un solo uso."
+  },
+  {
+   "id": "RF-06",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Catálogo con búsqueda por nombre, filtro por categoría y precio, y orden por precio y alfabético."
+  },
+  {
+   "id": "RF-07",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Detalle de la cinta con imagen, nombre, descripción, precio, categorías y vendedor."
+  },
+  {
+   "id": "RF-08",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Publicación de cintas con nombre y precio obligatorios, imagen desde el computador y varias categorías."
+  },
+  {
+   "id": "RF-09",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Edición de publicaciones propias y eliminación de las que no se han vendido."
+  },
+  {
+   "id": "RF-10",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Carrito persistente con varias cintas, que permite quitar elementos."
+  },
+  {
+   "id": "RF-11",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Confirmación de compra simulada que registra precio, total, fecha y hora, y retira las cintas del catálogo."
+  },
+  {
+   "id": "RF-12",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Historial de compras con filtro por fechas."
+  },
+  {
+   "id": "RF-13",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Panel 'VHS publicados' e historial de ventas con comprador, fecha y hora."
+  },
+  {
+   "id": "RF-14",
+   "tipo": "RF",
+   "categoria": "Funcional",
+   "descripcion": "Administración: retiro de publicaciones con motivo y fecha, consulta de usuarios y gestión de categorías."
+  },
+  {
+   "id": "RNF-01",
+   "tipo": "RNF",
+   "categoria": "Seguridad",
+   "descripcion": "Las contraseñas se almacenan con hash seguro, nunca en texto plano."
+  },
+  {
+   "id": "RNF-02",
+   "tipo": "RNF",
+   "categoria": "Seguridad",
+   "descripcion": "Los datos de los formularios se validan en el servidor y en el navegador."
+  },
+  {
+   "id": "RNF-03",
+   "tipo": "RNF",
+   "categoria": "Seguridad",
+   "descripcion": "Cada usuario solo puede acceder a sus propios perfiles, carritos y publicaciones; las funciones administrativas se restringen al rol administrador."
+  },
+  {
+   "id": "RNF-04",
+   "tipo": "RNF",
+   "categoria": "Seguridad",
+   "descripcion": "Una misma cinta no puede venderse a dos compradores."
+  },
+  {
+   "id": "RNF-05",
+   "tipo": "RNF",
+   "categoria": "Seguridad",
+   "descripcion": "El tráfico web hacia la aplicación debe viajar cifrado mediante HTTPS."
+  },
+  {
+   "id": "RNF-06",
+   "tipo": "RNF",
+   "categoria": "Seguridad",
+   "descripcion": "La base de datos debe estar en una subred privada, sin IP pública, accesible solo desde web-14 con un usuario exclusivo de la aplicación."
+  },
+  {
+   "id": "RNF-07",
+   "tipo": "RNF",
+   "categoria": "Seguridad",
+   "descripcion": "El acceso SSH debe usar solo llaves; el grupo de administración requiere además un código TOTP."
+  },
+  {
+   "id": "RNF-08",
+   "tipo": "RNF",
+   "categoria": "Seguridad",
+   "descripcion": "El sistema debe auditar el uso de sudo, los cambios en archivos críticos y los accesos SSH."
+  },
+  {
+   "id": "RNF-09",
+   "tipo": "RNF",
+   "categoria": "Seguridad",
+   "descripcion": "Los respaldos de la base de datos deben almacenarse en un volumen cifrado en reposo."
+  },
+  {
+   "id": "RNF-10",
+   "tipo": "RNF",
+   "categoria": "Disponibilidad",
+   "descripcion": "La base de datos debe respaldarse automáticamente cada día y debe existir una restauración probada."
+  },
+  {
+   "id": "RNF-11",
+   "tipo": "RNF",
+   "categoria": "Disponibilidad",
+   "descripcion": "Los volúmenes de ambas instancias deben contar con snapshots."
+  },
+  {
+   "id": "RNF-12",
+   "tipo": "RNF",
+   "categoria": "Rendimiento",
+   "descripcion": "El catálogo debe paginarse (12 cintas por página) y responder en menos de 3 segundos en el uso normal de la demostración."
+  },
+  {
+   "id": "RNF-13",
+   "tipo": "RNF",
+   "categoria": "Rendimiento",
+   "descripcion": "Las imágenes cargadas se limitan a 3 MB y a los formatos JPG, PNG o WebP."
+  },
+  {
+   "id": "RNF-14",
+   "tipo": "RNF",
+   "categoria": "Usabilidad",
+   "descripcion": "La interfaz debe ser utilizable en pantallas de escritorio y móviles."
+  }
+ ],
+ "dependencias": [
+  {
+   "id": "D-01",
+   "nombre": "AWS Academy Learner Lab",
+   "descripcion": "Entorno que aloja la VPC, las instancias EC2 y los volúmenes.",
+   "impacto": "Define el proveedor y las restricciones de servicios (sin IAM, CloudTrail ni cifrado EBS)."
+  },
+  {
+   "id": "D-02",
+   "nombre": "Ubuntu Server, PostgreSQL 16, Nginx, Gunicorn y Django",
+   "descripcion": "Pila de software de las dos instancias.",
+   "impacto": "Los controles de identidad, auditoría y cifrado se aplican a nivel de sistema operativo."
+  },
+  {
+   "id": "D-03",
+   "nombre": "Servicio de correo SMTP externo",
+   "descripcion": "Envío del enlace de recuperación de contraseña.",
+   "impacto": "Requiere salida desde web-14 por el puerto 587."
+  },
+  {
+   "id": "D-04",
+   "nombre": "GitHub y Cloudflare Pages",
+   "descripcion": "Repositorio y publicación del sistema de gestión.",
+   "impacto": "El sistema de gestión es una aplicación estática independiente de AWS."
+  }
+ ],
+ "limitaciones": [
+  {
+   "id": "L-01",
+   "nombre": "AWS Academy sin IAM, CloudTrail ni cifrado de volúmenes EBS",
+   "descripcion": "No se pueden administrar estos servicios en el laboratorio.",
+   "impacto": "Obliga a aplicar identidad, auditoría y cifrado en el sistema operativo.",
+   "mitigacion": "Controles en Ubuntu (usuarios, sudoers, auditd, LUKS) y Security Groups."
+  },
+  {
+   "id": "L-02",
+   "nombre": "Base de datos sin salida a Internet",
+   "descripcion": "La subred privada no tiene NAT ni ruta a Internet en el estado final.",
+   "impacto": "Los paquetes se instalan solo durante una salida temporal; luego no hay actualizaciones automáticas.",
+   "mitigacion": "Instalación previa y mantenimiento planificado con salida transitoria."
+  },
+  {
+   "id": "L-03",
+   "nombre": "Certificado HTTPS autofirmado",
+   "descripcion": "Sin dominio propio no hay una autoridad de certificación pública.",
+   "impacto": "El navegador advierte que el sitio no es de confianza.",
+   "mitigacion": "Documentar la limitación; usar un dominio y Let's Encrypt en producción."
+  },
+  {
+   "id": "L-04",
+   "nombre": "Una sola zona de disponibilidad y una instancia por rol",
+   "descripcion": "No hay redundancia de instancias.",
+   "impacto": "Una falla de la instancia interrumpe el servicio.",
+   "mitigacion": "Respaldos, snapshots y restauración probada."
+  }
+ ],
+ "cloud": {
+  "proveedores": [
+   {
+    "id": "P-01",
+    "proveedor": "AWS",
+    "servicioComputo": "Amazon EC2 (Ubuntu Server)",
+    "servicioBd": "PostgreSQL autoadministrado en EC2 (también existe Amazon RDS)",
+    "seguridad": "VPC, Security Groups, redes públicas y privadas, EBS; IAM y CloudTrail no disponibles en el laboratorio.",
+    "disponibilidad": "Zonas de disponibilidad, snapshots de EBS y SLA publicado por el proveedor (verificar en la fuente).",
+    "items": [
+     {
+      "nombre": "Instancias EC2 (web-14 y bd-14)",
+      "cantidad": 2,
+      "precio": 0,
+      "unidad": "hora"
+     },
+     {
+      "nombre": "Volúmenes EBS (2 de sistema y 1 de respaldos)",
+      "cantidad": 3,
+      "precio": 0,
+      "unidad": "mes"
+     },
+     {
+      "nombre": "Transferencia de datos de salida",
+      "cantidad": 1,
+      "precio": 0,
+      "unidad": "mes"
+     }
+    ],
+    "fuente": "https://calculator.aws/",
+    "fechaConsulta": "",
+    "beneficios": "Entorno exigido por la pauta, red aislada con Security Groups, snapshots y amplia documentación.",
+    "limitaciones": "En Academy no se administran IAM, CloudTrail ni cifrado EBS.",
+    "riesgos": "Dependencia de las restricciones del laboratorio y de la duración de la sesión.",
+    "scores": {
+     "K-01": 4,
+     "K-02": 4,
+     "K-04": 5,
+     "K-05": 4,
+     "K-06": 5
+    }
+   },
+   {
+    "id": "P-02",
+    "proveedor": "Microsoft Azure",
+    "servicioComputo": "Azure Virtual Machines (Ubuntu Server)",
+    "servicioBd": "PostgreSQL en una máquina virtual (también Azure Database for PostgreSQL)",
+    "seguridad": "Red virtual, grupos de seguridad de red (NSG) y cifrado de discos administrados.",
+    "disponibilidad": "Zonas de disponibilidad, Azure Backup y SLA publicado por el proveedor (verificar en la fuente).",
+    "items": [
+     {
+      "nombre": "Máquinas virtuales (web y base de datos)",
+      "cantidad": 2,
+      "precio": 0,
+      "unidad": "hora"
+     },
+     {
+      "nombre": "Discos administrados (2 de sistema y 1 de respaldos)",
+      "cantidad": 3,
+      "precio": 0,
+      "unidad": "mes"
+     },
+     {
+      "nombre": "Transferencia de datos de salida",
+      "cantidad": 1,
+      "precio": 0,
+      "unidad": "mes"
+     }
+    ],
+    "fuente": "https://azure.microsoft.com/pricing/calculator/",
+    "fechaConsulta": "",
+    "beneficios": "Servicios de red y cifrado de discos integrados.",
+    "limitaciones": "No está disponible en el entorno académico del curso; requeriría otra cuenta.",
+    "riesgos": "Costos y configuración propios de un entorno distinto al evaluado.",
+    "scores": {
+     "K-01": 4,
+     "K-02": 4,
+     "K-04": 2,
+     "K-05": 4,
+     "K-06": 3
+    }
+   },
+   {
+    "id": "P-03",
+    "proveedor": "Google Cloud",
+    "servicioComputo": "Compute Engine (Ubuntu Server)",
+    "servicioBd": "PostgreSQL en una instancia (también Cloud SQL)",
+    "seguridad": "VPC, reglas de firewall y cifrado de discos por defecto.",
+    "disponibilidad": "Zonas y regiones, instantáneas de disco y SLA publicado por el proveedor (verificar en la fuente).",
+    "items": [
+     {
+      "nombre": "Instancias de Compute Engine (web y base de datos)",
+      "cantidad": 2,
+      "precio": 0,
+      "unidad": "hora"
+     },
+     {
+      "nombre": "Discos persistentes (2 de sistema y 1 de respaldos)",
+      "cantidad": 3,
+      "precio": 0,
+      "unidad": "mes"
+     },
+     {
+      "nombre": "Transferencia de datos de salida",
+      "cantidad": 1,
+      "precio": 0,
+      "unidad": "mes"
+     }
+    ],
+    "fuente": "https://cloud.google.com/products/calculator",
+    "fechaConsulta": "",
+    "beneficios": "Red global y cifrado de discos por defecto.",
+    "limitaciones": "No está disponible en el entorno académico del curso.",
+    "riesgos": "Costos y configuración propios de un entorno distinto al evaluado.",
+    "scores": {
+     "K-01": 4,
+     "K-02": 4,
+     "K-04": 2,
+     "K-05": 3,
+     "K-06": 3
+    }
+   }
+  ],
+  "criterios": [
+   {
+    "id": "K-01",
+    "nombre": "Seguridad",
+    "peso": 5
+   },
+   {
+    "id": "K-02",
+    "nombre": "Disponibilidad",
+    "peso": 4
+   },
+   {
+    "id": "K-03",
+    "nombre": "Costo",
+    "peso": 3
+   },
+   {
+    "id": "K-04",
+    "nombre": "Integración con los requerimientos del proyecto",
+    "peso": 5
+   },
+   {
+    "id": "K-05",
+    "nombre": "Gobierno TI y cumplimiento",
+    "peso": 3
+   },
+   {
+    "id": "K-06",
+    "nombre": "Facilidad de implementación en el entorno",
+    "peso": 3
+   }
+  ],
+  "seleccion": {
+   "proveedor": "P-01",
+   "justificacion": "Se selecciona AWS porque la pauta exige implementar la solución en AWS Academy. Cumple los requerimientos de aislamiento de red (RNF-06), disponibilidad mediante snapshots (RNF-11) y permite aplicar los controles de identidad, auditoría y cifrado en el sistema operativo ante las restricciones del laboratorio. Completar con la comparación de costos obtenida de las calculadoras oficiales.",
+   "reqs": [
+    "RNF-06",
+    "RNF-10",
+    "RNF-11"
+   ]
+  }
+ },
+ "componentes": [
+  {
+   "id": "CA-01",
+   "nombre": "Usuarios de la aplicación",
+   "tipo": "Usuarios",
+   "controlAcceso": "Autenticación con correo y contraseña protegida con hash; sesión segura de Django.",
+   "rolProtector": "Autenticación y gestión de autenticadores",
+   "controles": [
+    "IA-5(1)"
+   ]
+  },
+  {
+   "id": "CA-02",
+   "nombre": "Roles (usuario y administrador)",
+   "tipo": "Roles",
+   "controlAcceso": "Campo rol en la tabla usuarios; decoradores que restringen vistas por rol.",
+   "rolProtector": "Autorización por rol y separación de funciones",
+   "controles": [
+    "AC-3",
+    "AC-5"
+   ]
+  },
+  {
+   "id": "CA-03",
+   "nombre": "Endpoints y vistas de la aplicación",
+   "tipo": "API / endpoints",
+   "controlAcceso": "Protección CSRF, métodos POST obligatorios y verificación de propiedad en cada vista.",
+   "rolProtector": "Aplicación del acceso y autenticidad de sesión",
+   "controles": [
+    "AC-3",
+    "SC-23"
+   ]
+  },
+  {
+   "id": "CA-04",
+   "nombre": "Base de datos PostgreSQL",
+   "tipo": "Base de datos",
+   "controlAcceso": "Usuario exclusivo vhs_app_14, regla en pg_hba.conf solo para web-14 y Security Group sg-bd-14.",
+   "rolProtector": "Mínimo privilegio y protección de límites",
+   "controles": [
+    "AC-6",
+    "SC-7"
+   ]
+  },
+  {
+   "id": "CA-05",
+   "nombre": "Acceso SSH a web-14 y bd-14",
+   "tipo": "Servidor",
+   "controlAcceso": "Llaves ED25519, PermitRootLogin no, AllowGroups, MaxAuthTries 3 y MFA TOTP para administración.",
+   "rolProtector": "Acceso remoto restringido y autenticación multifactor",
+   "controles": [
+    "AC-17",
+    "IA-5(2)"
+   ]
+  },
+  {
+   "id": "CA-06",
+   "nombre": "Volumen cifrado /respaldos",
+   "tipo": "Almacenamiento",
+   "controlAcceso": "LUKS, montaje manual y directorio con permisos 700 para postgres.",
+   "rolProtector": "Cifrado de datos en reposo",
+   "controles": [
+    "SC-28(1)"
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "codigo": "AC-2",
+   "nombre": "Gestión de cuentas",
+   "descripcion": "Crear, activar, modificar, revisar y deshabilitar cuentas, definiendo tipos de cuenta, responsables y pertenencia a grupos.",
+   "familia": "Control de acceso",
+   "capa": "identidad",
+   "riesgo": "Cuentas compartidas o innecesarias permiten accesos no autorizados.",
+   "punto": "Grupos administración, desarrollo y auditoría con un usuario por grupo (sufijo 14) en web-14 y bd-14.",
+   "reqs": [
+    "RNF-03"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "AC-5",
+   "nombre": "Separación de funciones",
+   "descripcion": "Dividir las tareas críticas entre distintos roles o personas para reducir el abuso y el error.",
+   "familia": "Control de acceso",
+   "capa": "identidad",
+   "riesgo": "Una sola persona con control total de los sistemas.",
+   "punto": "Tres grupos funcionales con permisos diferenciados.",
+   "reqs": [
+    "RNF-03"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "AC-6",
+   "nombre": "Mínimo privilegio",
+   "descripcion": "Otorgar solo los accesos y privilegios estrictamente necesarios para cada rol o tarea.",
+   "familia": "Control de acceso",
+   "capa": "identidad",
+   "riesgo": "Escalamiento de privilegios y uso indebido de sudo.",
+   "punto": "Reglas en /etc/sudoers.d con comandos específicos y directorios por área con permisos restringidos.",
+   "reqs": [
+    "RNF-03",
+    "RNF-06"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "AC-3",
+   "nombre": "Aplicación del acceso",
+   "descripcion": "Hacer cumplir las autorizaciones aprobadas para acceder a la información y a los recursos del sistema.",
+   "familia": "Control de acceso",
+   "capa": "aplicación",
+   "riesgo": "Modificar o eliminar publicaciones o datos de otro usuario.",
+   "punto": "Verificación de propiedad y de rol en las vistas de Django.",
+   "reqs": [
+    "RF-09",
+    "RNF-03"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "AC-7",
+   "nombre": "Intentos fallidos de inicio de sesión",
+   "descripcion": "Limitar los intentos fallidos consecutivos y definir la respuesta (bloqueo o retardo).",
+   "familia": "Control de acceso",
+   "capa": "identidad",
+   "riesgo": "Ataques de fuerza bruta contra SSH.",
+   "punto": "MaxAuthTries 3 en sshd_config.",
+   "reqs": [
+    "RNF-07"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "AC-12",
+   "nombre": "Terminación de sesión",
+   "descripcion": "Cerrar automáticamente las sesiones por inactividad o bajo condiciones definidas.",
+   "familia": "Control de acceso",
+   "capa": "identidad",
+   "riesgo": "Sesiones SSH abiertas e inactivas que pueden ser reutilizadas.",
+   "punto": "ClientAliveInterval y ClientAliveCountMax en sshd_config.",
+   "reqs": [
+    "RNF-07"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "AC-17",
+   "nombre": "Acceso remoto",
+   "descripcion": "Establecer, autorizar y monitorear las condiciones del acceso remoto, por ejemplo SSH.",
+   "familia": "Control de acceso",
+   "capa": "red",
+   "riesgo": "Acceso remoto no autorizado a los servidores.",
+   "punto": "SSH con PermitRootLogin no, PasswordAuthentication no, AllowGroups y MaxSessions; bd-14 solo accesible desde web-14.",
+   "reqs": [
+    "RNF-07"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "IA-5(2)",
+   "nombre": "Autenticación basada en clave pública",
+   "descripcion": "Validar las llaves públicas y proteger las privadas (por ejemplo, ED25519 en SSH).",
+   "familia": "Identificación y autenticación",
+   "capa": "identidad",
+   "riesgo": "Robo o adivinación de contraseñas de SSH.",
+   "punto": "Llaves ED25519 por usuario en ambas instancias.",
+   "reqs": [
+    "RNF-07"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "IA-2(1)",
+   "nombre": "Autenticación multifactor en cuentas privilegiadas",
+   "descripcion": "Exigir más de un factor (por ejemplo, TOTP) para acceder con cuentas privilegiadas.",
+   "familia": "Identificación y autenticación",
+   "capa": "identidad",
+   "riesgo": "Acceso administrativo con una credencial robada.",
+   "punto": "TOTP obligatorio para el grupo administración en el acceso SSH.",
+   "reqs": [
+    "RNF-07"
+   ],
+   "estado": "Planificado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "IA-5(1)",
+   "nombre": "Autenticación basada en contraseña",
+   "descripcion": "Exigir longitud y complejidad mínimas y almacenar las contraseñas solo como hash.",
+   "familia": "Identificación y autenticación",
+   "capa": "aplicación",
+   "riesgo": "Robo de contraseñas almacenadas o contraseñas débiles.",
+   "punto": "Hash PBKDF2 de Django y validadores (mínimo 8 caracteres, mayúscula y símbolo).",
+   "reqs": [
+    "RF-01",
+    "RNF-01"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "SI-10",
+   "nombre": "Validación de entradas",
+   "descripcion": "Validar los datos ingresados antes de procesarlos.",
+   "familia": "Integridad de sistemas e información",
+   "capa": "aplicación",
+   "riesgo": "Datos maliciosos o inválidos en formularios y archivos subidos.",
+   "punto": "Formularios de Django, validación de imagen (tipo y tamaño) y restricciones en la base de datos.",
+   "reqs": [
+    "RF-08",
+    "RNF-02",
+    "RNF-13"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "SC-23",
+   "nombre": "Autenticidad de sesión",
+   "descripcion": "Proteger la autenticidad de las sesiones y comunicaciones (cookies seguras, protección CSRF).",
+   "familia": "Protección de sistemas y comunicaciones",
+   "capa": "aplicación",
+   "riesgo": "Falsificación de solicitudes y robo de sesión.",
+   "punto": "Protección CSRF y cookies HttpOnly y SameSite; Secure al activar HTTPS.",
+   "reqs": [
+    "RNF-02",
+    "RNF-05"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "SC-8(1)",
+   "nombre": "Protección criptográfica en tránsito",
+   "descripcion": "Usar cifrado (TLS) para proteger los datos en tránsito.",
+   "familia": "Protección de sistemas y comunicaciones",
+   "capa": "red",
+   "riesgo": "Intercepción del tráfico entre el navegador y el servidor.",
+   "punto": "HTTPS en Nginx (certificado en web-14).",
+   "reqs": [
+    "RNF-05"
+   ],
+   "estado": "Planificado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "SC-7",
+   "nombre": "Protección de límites",
+   "descripcion": "Monitorear y controlar las comunicaciones en los límites del sistema (VPC, Security Groups, firewall).",
+   "familia": "Protección de sistemas y comunicaciones",
+   "capa": "red",
+   "riesgo": "Acceso desde Internet a servicios que no deben ser públicos.",
+   "punto": "VPC-14, Internet Gateway, tablas de rutas y Security Groups.",
+   "reqs": [
+    "RNF-06"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "SC-7(5)",
+   "nombre": "Denegar por defecto, permitir por excepción",
+   "descripcion": "Bloquear todo el tráfico salvo el que esté explícitamente permitido.",
+   "familia": "Protección de sistemas y comunicaciones",
+   "capa": "red",
+   "riesgo": "Tráfico no previsto hacia las instancias.",
+   "punto": "Security Groups y UFW con política de denegar por defecto.",
+   "reqs": [
+    "RNF-06"
+   ],
+   "estado": "Planificado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "SC-7(21)",
+   "nombre": "Aislamiento de componentes del sistema",
+   "descripcion": "Separar componentes críticos, como la base de datos, en subredes aisladas.",
+   "familia": "Protección de sistemas y comunicaciones",
+   "capa": "red",
+   "riesgo": "Compromiso de la base de datos por exposición directa.",
+   "punto": "Base de datos en subred privada, sin IP pública y sin ruta a Internet.",
+   "reqs": [
+    "RNF-06"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "CM-7",
+   "nombre": "Mínima funcionalidad",
+   "descripcion": "Habilitar solo los puertos, servicios y funciones esenciales para la misión del sistema.",
+   "familia": "Gestión de la configuración",
+   "capa": "red",
+   "riesgo": "Servicios y puertos innecesarios abiertos.",
+   "punto": "Solo 80, 443 y 22 en web-14; solo 5432 y 22 desde web-14 en bd-14.",
+   "reqs": [
+    "RNF-06"
+   ],
+   "estado": "Planificado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "AU-2",
+   "nombre": "Registro de eventos",
+   "descripcion": "Definir qué eventos deben registrarse para apoyar la detección de incidentes y la investigación.",
+   "familia": "Auditoría y rendición de cuentas",
+   "capa": "aplicación",
+   "riesgo": "Actividad sospechosa sin registro.",
+   "punto": "Definición de eventos auditados: sudo, passwd, sudoers, sshd_config y accesos SSH.",
+   "reqs": [
+    "RNF-08"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "AU-12",
+   "nombre": "Generación de registros de auditoría",
+   "descripcion": "Generar registros de los eventos definidos en los componentes del sistema (por ejemplo, con auditd).",
+   "familia": "Auditoría y rendición de cuentas",
+   "capa": "aplicación",
+   "riesgo": "Falta de evidencia ante un incidente.",
+   "punto": "Reglas de auditd en web-14 y bd-14.",
+   "reqs": [
+    "RNF-08"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "SC-28(1)",
+   "nombre": "Protección criptográfica en reposo",
+   "descripcion": "Cifrar los datos almacenados (por ejemplo, con LUKS).",
+   "familia": "Protección de sistemas y comunicaciones",
+   "capa": "aplicación",
+   "riesgo": "Lectura de los respaldos si se obtiene el volumen.",
+   "punto": "Volumen LUKS montado en /respaldos.",
+   "reqs": [
+    "RNF-09"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "CP-9",
+   "nombre": "Respaldo del sistema",
+   "descripcion": "Respaldar la información del sistema con la frecuencia y protección definidas.",
+   "familia": "Planes de contingencia",
+   "capa": "aplicación",
+   "riesgo": "Pérdida de la base de datos.",
+   "punto": "Respaldo diario con cron en bd-14 hacia /respaldos.",
+   "reqs": [
+    "RNF-10"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "CP-4",
+   "nombre": "Pruebas del plan de contingencia",
+   "descripcion": "Probar el plan y los respaldos para confirmar que la recuperación funciona.",
+   "familia": "Planes de contingencia",
+   "capa": "aplicación",
+   "riesgo": "Respaldos que no se pueden restaurar.",
+   "punto": "Restauración de prueba del respaldo en una base temporal.",
+   "reqs": [
+    "RNF-10"
+   ],
+   "estado": "Planificado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "CP-10",
+   "nombre": "Recuperación y reconstitución del sistema",
+   "descripcion": "Restaurar el sistema a un estado conocido y seguro tras una falla.",
+   "familia": "Planes de contingencia",
+   "capa": "aplicación",
+   "riesgo": "Pérdida de un volumen o instancia.",
+   "punto": "Snapshots de los volúmenes de ambas instancias.",
+   "reqs": [
+    "RNF-11"
+   ],
+   "estado": "Planificado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "SA-9",
+   "nombre": "Servicios de sistemas externos",
+   "descripcion": "Definir y supervisar las responsabilidades de seguridad de servicios de terceros, como el proveedor cloud.",
+   "familia": "Adquisición de sistemas y servicios",
+   "capa": "proveedor",
+   "riesgo": "Fallas fuera del control del proyecto en el proveedor cloud.",
+   "punto": "Uso de AWS Academy bajo el modelo de responsabilidad compartida.",
+   "reqs": [
+    "RNF-11"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  },
+  {
+   "codigo": "PE-3",
+   "nombre": "Control de acceso físico",
+   "descripcion": "Controlar el acceso físico a las instalaciones (control heredado del proveedor cloud).",
+   "familia": "Protección física y del entorno",
+   "capa": "proveedor",
+   "riesgo": "Acceso físico a los servidores.",
+   "punto": "Control heredado de los centros de datos de AWS.",
+   "reqs": [
+    "RNF-06"
+   ],
+   "estado": "Implementado",
+   "justificacion": "",
+   "impacto": ""
+  }
+ ],
+ "capas": [
+  {
+   "capa": "identidad",
+   "rolTecnico": "Controla quién puede entrar y con qué privilegios: cuentas, grupos, sudoers, llaves SSH y MFA."
+  },
+  {
+   "capa": "red",
+   "rolTecnico": "Limita qué tráfico llega a cada componente: VPC, subredes, Security Groups, UFW y SSH restringido."
+  },
+  {
+   "capa": "aplicación",
+   "rolTecnico": "Protege los datos y las operaciones: validación, roles, sesiones, auditoría, cifrado en reposo y respaldos."
+  },
+  {
+   "capa": "proveedor",
+   "rolTecnico": "Responsabilidades heredadas del proveedor cloud: seguridad física y disponibilidad de la infraestructura."
+  }
+ ],
+ "sg": [
+  {
+   "id": "SG-01",
+   "sg": "sg-web-14",
+   "entrada": "80/443 (HTTP/HTTPS)",
+   "origen": "0.0.0.0/0",
+   "nota": ""
+  },
+  {
+   "id": "SG-02",
+   "sg": "sg-web-14",
+   "entrada": "22 (SSH)",
+   "origen": "IP de administración del estudiante",
+   "nota": ""
+  },
+  {
+   "id": "SG-03",
+   "sg": "sg-bd-14",
+   "entrada": "5432 (PostgreSQL)",
+   "origen": "sg-web-14",
+   "nota": "Origen: el Security Group web, no un rango de red."
+  },
+  {
+   "id": "SG-04",
+   "sg": "sg-bd-14",
+   "entrada": "22 (SSH)",
+   "origen": "sg-web-14",
+   "nota": "web-14 actúa como bastión."
+  }
+ ],
+ "disponibilidad": {
+  "zona": "",
+  "justificacion": "",
+  "respaldo": "Respaldo diario a las 02:00 con cron en bd-14: copia comprimida de la base ti3062_14 hacia el volumen LUKS /respaldos/postgresql, con retención de 7 días.",
+  "restauracion": "",
+  "snapshots": ""
+ },
+ "bitacora": [],
+ "evidencias": [],
+ "pruebas": [
+  {
+   "id": "P1",
+   "tipo": "Prueba de la pauta",
+   "objetivo": "Acceso a la aplicación desde Internet (80/443)",
+   "comando": "Abrir la URL pública desde un equipo externo; registrar una cuenta, publicar una cinta y verla en el catálogo.",
+   "esperado": "Aplicación operativa, inserta y lista datos.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "SC-7"
+   ],
+   "evid": []
+  },
+  {
+   "id": "P2",
+   "tipo": "Prueba de la pauta",
+   "objetivo": "Escaneo de puertos a la instancia de base de datos desde el exterior",
+   "comando": "nmap -Pn -p 22,5432 <IP de bd-14>",
+   "esperado": "Sin acceso; la instancia no tiene IP pública.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "SC-7",
+    "SC-7(21)"
+   ],
+   "evid": []
+  },
+  {
+   "id": "P3",
+   "tipo": "Prueba de la pauta",
+   "objetivo": "Conexión web a base de datos con el usuario de la aplicación",
+   "comando": "psql -h 10.14.2.19 -U vhs_app_14 -d ti3062_14 -c '\\conninfo'",
+   "esperado": "Conexión exitosa solo desde web-14.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "AC-6",
+    "SC-7"
+   ],
+   "evid": []
+  },
+  {
+   "id": "P4",
+   "tipo": "Prueba de la pauta",
+   "objetivo": "Salida a Internet desde bd-14",
+   "comando": "curl -m 5 https://example.com ; ping -c 2 8.8.8.8",
+   "esperado": "Falla.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "SC-7",
+    "SC-7(21)"
+   ],
+   "evid": []
+  },
+  {
+   "id": "P5",
+   "tipo": "Prueba de la pauta",
+   "objetivo": "SSH con contraseña o como root",
+   "comando": "ssh -o PubkeyAuthentication=no usuario@host ; ssh root@host",
+   "esperado": "Rechazado.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "AC-17",
+    "IA-5(2)"
+   ],
+   "evid": []
+  },
+  {
+   "id": "P6",
+   "tipo": "Prueba de la pauta",
+   "objetivo": "SSH administrativo sin código TOTP",
+   "comando": "Intentar iniciar sesión SSH con el usuario administrador sin ingresar el código.",
+   "esperado": "Rechazado.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "IA-2(1)"
+   ],
+   "evid": []
+  },
+  {
+   "id": "P7",
+   "tipo": "Prueba de la pauta",
+   "objetivo": "Comando no autorizado en sudoers",
+   "comando": "sudo <comando fuera de sudoers.d> ; sudo ausearch -m USER_CMD -ts recent",
+   "esperado": "Denegado y registrado en auditd.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "AC-6",
+    "AU-12"
+   ],
+   "evid": []
+  },
+  {
+   "id": "P8",
+   "tipo": "Prueba de la pauta",
+   "objetivo": "Lectura del volumen LUKS cerrado",
+   "comando": "sudo umount /respaldos ; sudo cryptsetup close respaldos_crypt ; sudo file -s /dev/nvme1n1",
+   "esperado": "Datos ilegibles.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "SC-28(1)"
+   ],
+   "evid": []
+  },
+  {
+   "id": "V1",
+   "tipo": "Verificación de control",
+   "objetivo": "Reglas de UFW coherentes con los Security Groups",
+   "comando": "sudo ufw status numbered",
+   "esperado": "Solo los puertos y orígenes permitidos por los Security Groups.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "SC-7(5)",
+    "CM-7"
+   ],
+   "evid": []
+  },
+  {
+   "id": "V2",
+   "tipo": "Verificación de control",
+   "objetivo": "Directorios por área con permisos restringidos",
+   "comando": "ls -ld /srv/*  ; id <usuario>",
+   "esperado": "Cada área solo es accesible por su grupo.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "AC-6",
+    "AC-5"
+   ],
+   "evid": []
+  },
+  {
+   "id": "V3",
+   "tipo": "Verificación de control",
+   "objetivo": "Respaldo diario ejecutado por cron",
+   "comando": "sudo crontab -l ; ls -la /respaldos/postgresql",
+   "esperado": "Existe un respaldo reciente cifrado en el volumen LUKS.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "CP-9"
+   ],
+   "evid": []
+  },
+  {
+   "id": "V4",
+   "tipo": "Verificación de control",
+   "objetivo": "Restauración del respaldo",
+   "comando": "gunzip -c <respaldo>.sql.gz | psql -d ti3062_14_restaura",
+   "esperado": "La base restaurada contiene los datos de la aplicación.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "CP-4",
+    "CP-9(1)"
+   ],
+   "evid": []
+  },
+  {
+   "id": "V5",
+   "tipo": "Verificación de control",
+   "objetivo": "Contraseñas débiles rechazadas por la aplicación",
+   "comando": "Registrar una cuenta con una contraseña sin mayúscula o sin símbolo.",
+   "esperado": "La aplicación rechaza el registro.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "IA-5(1)"
+   ],
+   "evid": []
+  },
+  {
+   "id": "V6",
+   "tipo": "Verificación de control",
+   "objetivo": "Una cinta no se vende dos veces",
+   "comando": "Dos compradores confirman la compra de la misma cinta.",
+   "esperado": "Solo una compra se completa; la otra se cancela.",
+   "obtenido": "",
+   "estado": "Pendiente",
+   "controles": [
+    "SI-10",
+    "AC-3"
+   ],
+   "evid": []
+  }
+ ],
+ "hallazgos": [
+  {
+   "id": "HZ-01",
+   "clasificacion": "Desviación",
+   "titulo": "Estilos no cargaban tras desplegar la aplicación",
+   "descripcion": "Nginx respondía sin hojas de estilo porque los archivos estáticos recolectados no tenían permisos de lectura para el servidor web.",
+   "reqs": [
+    "RNF-13"
+   ],
+   "controles": [
+    "CM-6"
+   ],
+   "riesgo": "Interfaz degradada y posible exposición de configuración mal aplicada.",
+   "impacto": "Servicio parcialmente utilizable.",
+   "impactoNist": "La configuración segura (CM-6) debe incluir permisos verificados tras cada despliegue.",
+   "correccion": "Ajustar permisos de lectura de la carpeta de estáticos y repetirlos tras cada collectstatic.",
+   "prueba": "",
+   "evid": []
+  },
+  {
+   "id": "HZ-02",
+   "clasificacion": "Riesgo",
+   "titulo": "El usuario de la aplicación es propietario de la base de datos",
+   "descripcion": "Para ejecutar migraciones, el usuario vhs_app_14 es dueño de ti3062_14, con más privilegios que los necesarios en operación normal.",
+   "reqs": [
+    "RNF-06"
+   ],
+   "controles": [
+    "AC-6"
+   ],
+   "riesgo": "Una inyección SQL tendría más alcance del necesario.",
+   "impacto": "Posible modificación de la estructura de la base de datos.",
+   "impactoNist": "AC-6 exige limitar los privilegios al mínimo necesario.",
+   "correccion": "Separar un rol de migraciones y otro de ejecución con SELECT, INSERT, UPDATE y DELETE.",
+   "prueba": "P3",
+   "evid": []
+  }
+ ],
+ "cia": [
+  {
+   "dimension": "Confidencialidad",
+   "descripcion": "Se protege que solo las personas autorizadas accedan a los datos y a los servidores.",
+   "controles": [
+    "AC-2",
+    "AC-6",
+    "IA-5(2)",
+    "IA-5(1)",
+    "SC-7(21)",
+    "SC-28(1)"
+   ],
+   "verificacion": "Pruebas P2, P3, P5, P6 y P8.",
+   "impactoOperativo": ""
+  },
+  {
+   "dimension": "Integridad",
+   "descripcion": "Se protege que los datos no se alteren de forma indebida y que las compras sean consistentes.",
+   "controles": [
+    "AC-3",
+    "SI-10",
+    "SC-23",
+    "AU-12"
+   ],
+   "verificacion": "Verificaciones V5 y V6 y registros de auditd.",
+   "impactoOperativo": ""
+  },
+  {
+   "dimension": "Disponibilidad",
+   "descripcion": "Se protege que el servicio pueda operar y recuperarse ante una falla.",
+   "controles": [
+    "CP-9",
+    "CP-4",
+    "CP-10",
+    "SC-7"
+   ],
+   "verificacion": "Prueba P1 y verificaciones V3 y V4.",
+   "impactoOperativo": ""
+  }
+ ],
+ "riesgos": [
+  {
+   "id": "RR-01",
+   "riesgo": "Certificado HTTPS autofirmado o ausente",
+   "impacto": "Los usuarios pueden ser engañados con sitios falsos y el tráfico podría interceptarse si HTTPS no está activo.",
+   "nivel": "Medio",
+   "controles": [
+    "SC-8(1)"
+   ],
+   "mitigacionActual": "Cifrado con certificado autofirmado."
+  },
+  {
+   "id": "RR-02",
+   "riesgo": "Sin límite de intentos de inicio de sesión en la aplicación web",
+   "impacto": "Un atacante podría probar contraseñas de forma masiva y degradar el servicio.",
+   "nivel": "Medio",
+   "controles": [
+    "AC-7"
+   ],
+   "mitigacionActual": "Contraseñas con complejidad mínima."
+  },
+  {
+   "id": "RR-03",
+   "riesgo": "Un único servidor web sin redundancia",
+   "impacto": "Una falla de la instancia interrumpe el catálogo y las compras hasta restaurarla.",
+   "nivel": "Alto",
+   "controles": [
+    "CP-10",
+    "CP-7"
+   ],
+   "mitigacionActual": "Snapshots y respaldos diarios."
+  },
+  {
+   "id": "RR-04",
+   "riesgo": "Volumen LUKS bloqueado tras reiniciar bd-14",
+   "impacto": "Los respaldos programados no se ejecutan hasta desbloquear el volumen manualmente, lo que puede dejar días sin respaldo.",
+   "nivel": "Medio",
+   "controles": [
+    "CP-9"
+   ],
+   "mitigacionActual": "El script verifica el montaje y registra el error."
+  },
+  {
+   "id": "RR-05",
+   "riesgo": "Imágenes almacenadas solo en el disco de web-14",
+   "impacto": "Una pérdida del volumen web implica perder las carátulas de las cintas.",
+   "nivel": "Medio",
+   "controles": [
+    "CP-6",
+    "CP-9"
+   ],
+   "mitigacionActual": "Snapshot del volumen de web-14."
+  },
+  {
+   "id": "RR-06",
+   "riesgo": "Credencial de la base de datos almacenada en un archivo de entorno de web-14",
+   "impacto": "Quien comprometa web-14 puede leer la credencial y conectarse a la base de datos.",
+   "nivel": "Medio",
+   "controles": [
+    "AC-6",
+    "SC-12"
+   ],
+   "mitigacionActual": "Archivo con permisos 640 fuera del repositorio y regla de acceso solo desde web-14."
+  }
+ ],
+ "mejoras": [
+  {
+   "id": "M-01",
+   "accion": "Instalar un certificado de una autoridad pública (por ejemplo, Let's Encrypt) con un dominio propio.",
+   "riesgo": "RR-01",
+   "controles": [
+    "SC-8(1)",
+    "SC-12"
+   ],
+   "govDominio": "Acceso",
+   "evidenciaImpacto": "",
+   "estado": "Propuesta"
+  },
+  {
+   "id": "M-02",
+   "accion": "Limitar intentos de inicio de sesión con django-axes o con limit_req de Nginx.",
+   "riesgo": "RR-02",
+   "controles": [
+    "AC-7"
+   ],
+   "govDominio": "Acceso",
+   "evidenciaImpacto": "",
+   "estado": "Propuesta"
+  },
+  {
+   "id": "M-03",
+   "accion": "Agregar una segunda instancia web y un balanceador en otra zona de disponibilidad.",
+   "riesgo": "RR-03",
+   "controles": [
+    "CP-7",
+    "CP-10"
+   ],
+   "govDominio": "Continuidad y respaldo",
+   "evidenciaImpacto": "",
+   "estado": "Propuesta"
+  },
+  {
+   "id": "M-04",
+   "accion": "Automatizar el desbloqueo del volumen LUKS con un archivo llave protegido y alertar si falla el respaldo.",
+   "riesgo": "RR-04",
+   "controles": [
+    "CP-9",
+    "SI-4"
+   ],
+   "govDominio": "Monitoreo",
+   "evidenciaImpacto": "",
+   "estado": "Propuesta"
+  },
+  {
+   "id": "M-05",
+   "accion": "Mover las imágenes a un almacenamiento externo replicado (por ejemplo, S3).",
+   "riesgo": "RR-05",
+   "controles": [
+    "CP-6"
+   ],
+   "govDominio": "Continuidad y respaldo",
+   "evidenciaImpacto": "",
+   "estado": "Propuesta"
+  },
+  {
+   "id": "M-06",
+   "accion": "Usar un gestor de secretos y separar los roles de base de datos de migración y de ejecución.",
+   "riesgo": "RR-06",
+   "controles": [
+    "AC-6",
+    "SC-12"
+   ],
+   "govDominio": "Identidad",
+   "evidenciaImpacto": "",
+   "estado": "Propuesta"
+  }
+ ],
+ "gobti": [
+  {
+   "dominio": "Identidad",
+   "coherencia": "Cuentas por grupo funcional, llaves SSH y MFA para administración gestionan quién es quién en los sistemas.",
+   "controles": [
+    "AC-2",
+    "IA-5(2)",
+    "IA-2(1)"
+   ],
+   "evidencia": ""
+  },
+  {
+   "dominio": "Acceso",
+   "coherencia": "El mínimo privilegio, los roles de la aplicación y los Security Groups limitan qué puede hacer cada identidad.",
+   "controles": [
+    "AC-6",
+    "AC-3",
+    "SC-7"
+   ],
+   "evidencia": ""
+  },
+  {
+   "dominio": "Monitoreo",
+   "coherencia": "auditd registra el uso de sudo, cambios en archivos críticos y accesos SSH.",
+   "controles": [
+    "AU-2",
+    "AU-12"
+   ],
+   "evidencia": ""
+  },
+  {
+   "dominio": "Continuidad",
+   "coherencia": "Snapshots y recuperación de volúmenes permiten reconstituir el servicio tras una falla.",
+   "controles": [
+    "CP-10"
+   ],
+   "evidencia": ""
+  },
+  {
+   "dominio": "Respaldo",
+   "coherencia": "Respaldo diario cifrado y restauración probada de la base de datos.",
+   "controles": [
+    "CP-9",
+    "CP-4",
+    "SC-28(1)"
+   ],
+   "evidencia": ""
+  }
+ ],
+ "conclusion": ""
+}

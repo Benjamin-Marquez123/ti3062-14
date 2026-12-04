@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de gestión TI3062-14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<button class="menu" data-act="menu" aria-label="Abrir menú">☰</button>
+<aside id="side">
+  <div class="brand"><span class="logo">TI</span><div><b>Gestión del proyecto</b><small>TI3062 · Proyecto integrador</small></div></div>
+  <nav id="nav" aria-label="Secciones"><ul></ul></nav>
+  <div class="sf"><button class="btn ghost" data-act="export">Exportar JSON</button><button class="btn ghost" data-act="import">Importar JSON</button><button class="btn pri" data-act="pdf-down">Generar PDF</button><p id="estado">Cargando…</p></div>
+</aside>
+<main id="main" tabindex="-1"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="imp" accept="application/json,.json" hidden>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
