@@ -32,7 +32,7 @@ document.addEventListener("click", async e => {
   }
   if (a === "item-add") { $("#items-body").insertAdjacentHTML("beforeend", itemRow({ cantidad: 1, precio: 0, unidad: "hora" })); return itemsTotal(); }
   if (a === "item-del") { b.closest("tr").remove(); return itemsTotal(); }
-  if (a === "stg-del") { APP.ui.modal.staged.splice(+b.dataset.i, 1); return renderStaged(); }
+  if (a === "stg-del") { if (!APP.ui.modal) return; APP.ui.modal.staged.splice(+b.dataset.i, 1); return renderStaged(); }
   if (a === "nist-add") { const added = addControls([b.dataset.code]); render(true); if (added.length) openForm("controles", added[0]); return; }
   if (a === "nist-addsel") { const codes = [...APP.ui.nist.sel]; if (!codes.length) return toast("Marca primero uno o más controles del catálogo.", true); const added = addControls(codes); render(true); return toast(`${added.length} control(es) añadidos. Pulsa “Describir / editar” en cada uno para completar el riesgo y el punto de aplicación.`); }
   if (a === "nist-custom") return openForm("controles", null);
@@ -58,8 +58,8 @@ document.addEventListener("change", async e => {
   const t = e.target;
   if (t.id === "nfam") { APP.ui.nist.fam = t.value; $("#nist-list").innerHTML = catListHTML(); }
   else if (t.id === "ncapa") { APP.ui.nist.capa = t.value; $("#nist-list").innerHTML = catListHTML(); }
-  else if (t.id === "ev-file") { for (const f of t.files) { try { const r = await imgToData(f); APP.ui.modal.staged.push({ name: f.name, ...r }); } catch (x) { $("#merr").textContent = x.message; } } t.value = ""; renderStaged(); }
-  else if (t.id === "f-file" && t.files[0]) { try { const r = await imgToData(t.files[0]); APP.ui.modal.file = { name: t.files[0].name, ...r }; const p = $("#f-prev"); p.src = r.data; p.hidden = false; } catch (x) { $("#merr").textContent = x.message; } }
+  else if (t.id === "ev-file") { for (const f of t.files) { try { const r = await imgToData(f); if (!APP.ui.modal) break; APP.ui.modal.staged.push({ name: f.name, ...r }); } catch (x) { $("#merr").textContent = x.message; } } t.value = ""; renderStaged(); }
+  else if (t.id === "f-file" && t.files[0]) { try { const r = await imgToData(t.files[0]); if (!APP.ui.modal) return; APP.ui.modal.file = { name: t.files[0].name, ...r }; const p = $("#f-prev"); p.src = r.data; p.hidden = false; } catch (x) { $("#merr").textContent = x.message; } }
   else if (t.id === "imp" && t.files[0]) {
     if (!confirm("Importar reemplaza todos los datos actuales de este navegador por los del archivo. ¿Continuar?")) { t.value = ""; return; }
     try { await importJSON(t.files[0]); render(); toast("Proyecto importado y restaurado por completo."); } catch (x) { toast(x.message, true); } t.value = "";
@@ -75,7 +75,7 @@ document.addEventListener("drop", e => {
   const added = addControls([t.slice(5)]); render(true); if (added.length) openForm("controles", added[0]);
 });
 window.addEventListener("hashchange", route);
-$("#dlg").addEventListener("cancel", () => { APP.ui.modal = null; });
+$("#dlg").addEventListener("close", () => { if (!$("#dlg").open) APP.ui.modal = null; });
 
 (async function init() {
   try { await loadAll(); } catch (e) { $("#main").innerHTML = `<section class="card"><h2>No se pudieron cargar los datos</h2><p>${esc(e.message)}</p><p>Abre el sitio desde un servidor web (Cloudflare Pages o <code>python -m http.server</code>), no desde un archivo local.</p></section>`; return; }

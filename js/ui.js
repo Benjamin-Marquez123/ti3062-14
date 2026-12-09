@@ -197,11 +197,14 @@ function purge(id) {
   walk(APP.data);
 }
 async function submitForm(e) {
-  try { await submitFormInner(e); } catch (x) { console.error(x); const m = $("#merr"); if (m) m.textContent = "Error inesperado: " + x.message; else toast("Error: " + x.message, true); }
+  try { await submitFormInner(e); } catch (x) { if (APP.ui.modal) APP.ui.modal.busy = false; console.error(x); const m = $("#merr"); if (m) m.textContent = "Error inesperado: " + x.message; else toast("Error: " + x.message, true); }
 }
 async function submitFormInner(e) {
   e.preventDefault();
-  const M = APP.ui.modal, c = COLS[M.key], f = e.target, idk = c.idKey || "id", err = m => { $("#merr").textContent = m; };
+  const M = APP.ui.modal;
+  if (!M || !COLS[M.key]) { const d = $("#dlg"); if (d && d.open) d.close(); APP.ui.modal = null; return toast("El formulario ya se había cerrado. Ábrelo de nuevo si falta algo por guardar.", true); }
+  if (M.busy) return; M.busy = true;
+  const c = COLS[M.key], f = e.target, idk = c.idKey || "id", err = m => { $("#merr").textContent = m; };
   const obj = Object.assign({}, M.cur);
   for (const fl of c.fields) {
     if (fl.t === "ro" || fl.t === "file") continue;
@@ -211,11 +214,12 @@ async function submitFormInner(e) {
     obj[fl.k] = fl.t === "number" ? (el.value === "" ? "" : +el.value) : el.value.trim();
   }
   const miss = c.fields.filter(fl => fl.req && !["ro", "file", "multi", "evid", "items"].includes(fl.t) && (obj[fl.k] === "" || obj[fl.k] == null)).map(fl => fl.l);
-  if (miss.length) return err("Falta completar: " + miss.join(", "));
-  if (M.key === "evidencias" && M.isNew && !M.file) return err("Adjunta la imagen de la captura.");
+  const fail = m => { M.busy = false; err(m); };
+  if (miss.length) return fail("Falta completar: " + miss.join(", "));
+  if (M.key === "evidencias" && M.isNew && !M.file) return fail("Adjunta la imagen de la captura.");
   const arr = c.single ? null : arrOf(c);
   if (M.isNew) { if (!c.manualId && !c.single) obj[idk] = c.idFn ? c.idFn(obj, arr) : (c.prefix ? nextId(c.prefix, arr, 2, idk) : obj[idk]); }
-  const bad = c.validate && c.validate(obj, { isNew: M.isNew }); if (bad) return err(bad);
+  const bad = c.validate && c.validate(obj, { isNew: M.isNew }); if (bad) return fail(bad);
   if (M.key === "evidencias") { if (M.file) Object.assign(obj, { data: M.file.data, w: M.file.w, h: M.file.h, nombreArchivo: M.file.name }); if (M.isNew) obj.fecha = today(); }
   for (const s of M.staged) {
     const ev = { id: nextId("E", APP.data.evidencias), titulo: `${obj.titulo || obj.id || c.s}: ${s.name}`, descripcion: "", tareaId: obj.tarea || "", controlCodigo: (obj.controles || [])[0] || "", pruebaId: M.key === "pruebas" ? obj.id : (obj.prueba || ""), fecha: today(), data: s.data, w: s.w, h: s.h, nombreArchivo: s.name };
