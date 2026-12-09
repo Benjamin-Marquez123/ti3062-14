@@ -24,12 +24,12 @@ async function buildPDF(opts = {}) {
   const newPage = () => { page = doc.addPage([W, H]); y = TOP; return page; };
   const ensure = h => { if (y + h > H - BOT) newPage(); };
   const wrap = (s, font, size, maxW) => {
-    const out = [];
+    const out = []; maxW = Math.max(maxW, size * 2);
     String(s).split("\n").forEach(par => {
       const words = par.split(/\s+/).filter(Boolean); if (!words.length) { out.push(""); return; }
       let line = "";
       for (let w of words) {
-        while (font.widthOfTextAtSize(w, size) > maxW) { let cut = w.length; while (cut > 1 && font.widthOfTextAtSize(w.slice(0, cut), size) > maxW) cut--; if (line) { out.push(line); line = ""; } out.push(w.slice(0, cut)); w = w.slice(cut); }
+        while (w.length > 1 && font.widthOfTextAtSize(w, size) > maxW) { let cut = w.length; while (cut > 1 && font.widthOfTextAtSize(w.slice(0, cut), size) > maxW) cut--; if (line) { out.push(line); line = ""; } out.push(w.slice(0, cut)); w = w.slice(cut); }
         const t = line ? line + " " + w : w;
         if (font.widthOfTextAtSize(t, size) <= maxW) line = t; else { out.push(line); line = w; }
       }
@@ -62,6 +62,7 @@ async function buildPDF(opts = {}) {
     /* anchos: se respetan las proporciones, pero ninguna columna queda más angosta que su palabra más larga */
     const wordW = (v, f) => T(v == null ? "" : v).split(/\s+/).reduce((m, w) => Math.max(m, f.widthOfTextAtSize(w, fs)), 0);
     const minW = cols.map((c, i) => Math.min(Math.max(wordW(c.h, F.b), ...rows.map(r => wordW(r[i], c.m ? F.m : F.r))) + 2 * pad + 1, CW * .4));
+    { const sm = minW.reduce((a, b) => a + b, 0); if (sm > CW * .98) minW.forEach((m, i) => { minW[i] = m * CW * .98 / sm; }); }
     let widths = cols.map(c => c.w * CW), need = 0;
     widths = widths.map((w, i) => { if (w < minW[i]) { need += minW[i] - w; return minW[i]; } return w; });
     if (need > 0) { const slack = widths.map((w, i) => Math.max(0, w - minW[i])), tot = slack.reduce((a, b) => a + b, 0) || 1; widths = widths.map((w, i) => w - need * slack[i] / tot); }
